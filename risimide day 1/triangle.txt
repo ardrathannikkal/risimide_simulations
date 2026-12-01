@@ -1,0 +1,18 @@
+#include "halo.h"
+#include <math.h>
+
+#define printf sim_printf
+extern int sim_printf(const char* fmt, ...);
+
+#define PI 3.141592653589793
+#define RAD_TO_DEG(rad) ((rad) * 180.0 / PI)
+
+#define L1 10.0
+#define L2 10.0
+
+/* Convert angle to PWM duty cycle */
+unsigned int angle_to_duty_us(unsigned int angle)
+{
+    if (angle > 180) angle = 180;
+    return 40000 + (angle * 40000) / 180;
+}
